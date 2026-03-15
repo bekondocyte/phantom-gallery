@@ -1,0 +1,951 @@
+@import "tailwindcss";
+
+/* ===========================================
+   THE CURATOR'S GHOST - CSS VARIABLES
+   =========================================== */
+:root {
+  /* Color Palette - Antique & Mysterious */
+  --gold: #c9a227;
+  --gold-light: #e6c96b;
+  --gold-dark: #8b6914;
+  --bronze: #a67c52;
+  --sepia-dark: #1a0f0a;
+  --sepia-mid: #2d1f15;
+  --sepia-light: #4a3728;
+  --cream: #f5e6d3;
+  --cream-muted: rgba(245, 230, 211, 0.7);
+
+  /* Background */
+  --background: #0d0805;
+  --foreground: #e8e0d5;
+
+  /* Overlay */
+  --overlay-dark: rgba(10, 5, 2, 0.7);
+  --overlay-sepia: rgba(30, 20, 10, 0.5);
+}
+
+@theme inline {
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-bronze: var(--bronze);
+  --color-sepia-dark: var(--sepia-dark);
+  --color-sepia-mid: var(--sepia-mid);
+  --color-sepia-light: var(--sepia-light);
+  --color-cream: var(--cream);
+  --color-cream-muted: var(--cream-muted);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* ===========================================
+   BASE STYLES
+   =========================================== */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Playfair Display', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===========================================
+   HERO SECTION - LANDING PAGE
+   =========================================== */
+.hero-container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Background Image - Local Museum Image */
+.hero-background {
+  position: absolute;
+  inset: 0;
+  background-color: #0d0805;
+  background-image: url('/museum-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* Dark Gradient Overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.4) 0%,
+      rgba(10, 5, 2, 0.3) 40%,
+      rgba(10, 5, 2, 0.5) 100%);
+  z-index: 1;
+}
+
+/* Subtle Mist Effect */
+.hero-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(201, 162, 39, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 30%, rgba(166, 124, 82, 0.03) 0%, transparent 50%);
+  animation: mistFloat 20s ease-in-out infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@keyframes mistFloat {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translateY(-15px);
+  }
+}
+
+/* ===========================================
+   LOGIN LINK - TOP RIGHT
+   =========================================== */
+.login-link {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 20;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  color: var(--cream-muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+.login-link:hover {
+  color: var(--cream);
+}
+
+/* ===========================================
+   TYPOGRAPHY - MAIN TITLE
+   =========================================== */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.title-line {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  line-height: 1.1;
+
+  /* Stone/Cream Text */
+  color: var(--cream);
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(201, 162, 39, 0.1);
+}
+
+.title-line:first-child {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.title-line.title-large {
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* ===========================================
+   SUBTITLE
+   =========================================== */
+.subtitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cream-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 3rem;
+  animation: fadeIn 2s ease-out 0.5s forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================================
+   WAX SEAL BUTTON - IMAGE BASED
+   =========================================== */
+.seal-button {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: sealAppear 1.2s ease-out 0.8s forwards;
+  opacity: 0;
+}
+
+@keyframes sealAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.seal-image {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(201, 162, 39, 0.3));
+  transition: all 0.4s ease;
+}
+
+.seal-button:hover {
+  transform: scale(1.08);
+}
+
+.seal-button:hover .seal-image {
+  filter: drop-shadow(0 0 30px rgba(201, 162, 39, 0.5));
+}
+
+.seal-button:active {
+  transform: scale(0.98);
+}
+
+/* ===========================================
+   DECORATIVE STAR - BOTTOM RIGHT
+   =========================================== */
+.decorative-star {
+  position: absolute;
+  bottom: 2rem;
+  right: 3rem;
+  z-index: 10;
+  font-size: 1.5rem;
+  color: var(--cream-muted);
+  opacity: 0.6;
+  animation: starPulse 3s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+/* ===========================================
+   RESPONSIVE ADJUSTMENTS
+   =========================================== */
+@media (max-width: 768px) {
+  .seal-image {
+    width: 130px;
+    height: 130px;
+  }
+
+  .login-link {
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .decorative-star {
+    bottom: 1rem;
+    right: 1.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+/* ===========================================
+   GALLERY & DETAIL PAGE STYLES
+   =========================================== */
+.ghost-mist {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(139, 115, 85, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(201, 169, 98, 0.03) 0%, transparent 50%);
+  animation: mistFloat 20s ease-in-out infinite;
+}
+
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid var(--gold);
+  animation: blink 0.75s step-end infinite;
+}
+
+@keyframes blink {
+
+  from,
+  to {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: var(--gold);
+  }
+}
+
+.ghost-panel {
+  background: linear-gradient(135deg, rgba(26, 15, 10, 0.95) 0%, rgba(20, 12, 8, 0.98) 100%);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  box-shadow:
+    0 0 40px rgba(201, 162, 39, 0.05),
+    inset 0 0 60px rgba(200, 195, 185, 0.02);
+}
+
+.artwork-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.artwork-card:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(201, 162, 39, 0.1);
+}
+
+.ghost-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.ghost-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.ghost-button:hover::before {
+  left: 100%;
+}
+
+.ghost-button:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(201, 162, 39, 0.2);
+}
+
+.ghost-spinner {
+  animation: spin 2s linear infinite, pulse 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: reveal 0.6s ease forwards;
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================================
+   VIBE SELECTION PAGE
+   =========================================== */
+.select-title {
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.frame-card {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: frameReveal 0.8s ease forwards;
+  transition: transform 0.4s ease;
+}
+
+.frame-card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+@keyframes frameReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.frame-image-wrapper {
+  position: relative;
+  width: 280px;
+  height: 320px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .frame-image-wrapper {
+    width: 240px;
+    height: 280px;
+  }
+}
+
+.frame-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+.frame-card:hover .frame-image {
+  transform: scale(1.03);
+}
+
+.frame-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(201, 162, 39, 0.2) 0%, transparent 70%);
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.frame-card:hover .frame-glow {
+  opacity: 1;
+}
+
+/* ===========================================
+   CHAT PAGE STYLES
+   =========================================== */
+.chat-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+  background: rgba(13, 8, 5, 0.9);
+}
+
+.back-link {
+  color: var(--cream-muted);
+  text-decoration: none;
+  font-family: 'Playfair Display', serif;
+  transition: color 0.3s;
+}
+
+.back-link:hover {
+  color: var(--cream);
+}
+
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.messages-container {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.message {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 80%;
+  animation: messageReveal 0.3s ease;
+}
+
+@keyframes messageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-ghost {
+  align-self: flex-start;
+}
+
+.message-avatar {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.message-content {
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  font-family: 'Playfair Display', serif;
+  line-height: 1.6;
+}
+
+.message-user .message-content {
+  background: rgba(201, 162, 39, 0.2);
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  color: var(--cream);
+  border-bottom-right-radius: 0.25rem;
+}
+
+.message-ghost .message-content {
+  background: rgba(26, 15, 10, 0.95);
+  border: 1px solid rgba(201, 162, 39, 0.15);
+  color: var(--cream-muted);
+  border-bottom-left-radius: 0.25rem;
+}
+
+/* Typing indicator */
+.message-content.typing {
+  display: flex;
+  gap: 0.3rem;
+  padding: 1rem 1.25rem;
+}
+
+.message-content.typing span {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.message-content.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.message-content.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+.chat-input-form {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(201, 162, 39, 0.2);
+  background: rgba(13, 8, 5, 0.95);
+}
+
+.chat-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: rgba(26, 15, 10, 0.8);
+  color: var(--cream);
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.chat-input::placeholder {
+  color: var(--cream-muted);
+  opacity: 0.6;
+}
+
+.chat-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 15px rgba(201, 162, 39, 0.15);
+}
+
+.chat-send-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.chat-send-btn:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--background);
+}
+
+.chat-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chat with Ghost Button on Artwork Page */
+.chat-with-ghost-btn {
+  display: block;
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border: 1px solid var(--gold);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: all 0.3s;
+}
+
+.chat-with-ghost-btn:hover {
+  background: var(--gold);
+  color: var(--background);
+  box-shadow: 0 0 20px rgba(201, 162, 39, 0.3);
+}
+
+/* ===========================================
+   SPECTRAL VISION LIGHTBOX
+   =========================================== */
+
+/* Main Container (Full Screen Overlay) */
+.spectral-lightbox-container {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  /* Top level */
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Image Wrapper (Holds Image + Hotspots) */
+.spectral-lightbox-image-wrapper {
+  position: relative;
+  max-width: 90vw;
+  max-height: 80vh;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+  animation: zoomIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* The Image Itself */
+.spectral-image {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 4px;
+  /* Glow Effect */
+  box-shadow: 0 0 30px rgba(100, 200, 255, 0.2);
+}
+
+/* Hint Text below lightbox */
+.spectral-lightbox-hint {
+  margin-top: 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+/* Hotspots (Positioned relative to wrapper) */
+.spectral-lightbox-image-wrapper .ghost-hotspot {
+  /* Inherit previous hotspot styles but ensure z-index */
+  z-index: 10000;
+}
+
+/* ===========================================
+   GHOST HOTSPOT STYLES (Restored)
+   =========================================== */
+
+.ghost-hotspot {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 100, 200, 0.9);
+  /* Pink/Red for visibility */
+  background: rgba(255, 100, 200, 0.3);
+  cursor: help;
+  transform: translate(-50%, -50%);
+  /* Centering on coordinate */
+  box-shadow: 0 0 25px rgba(255, 100, 200, 0.8);
+  pointer-events: auto;
+  opacity: 1;
+  /* Always visible in lightbox */
+}
+
+/* Pulse animation */
+.ghost-hotspot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 100, 200, 0.5);
+  animation: hotspotPulse 2s infinite;
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Tooltip for the secret */
+.ghost-tooltip {
+  position: absolute;
+  bottom: 150%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  width: 220px;
+  background: rgba(0, 0, 0, 0.95);
+  color: #ffccff;
+  /* Pinkish text */
+  border: 1px solid rgba(255, 100, 200, 0.5);
+  padding: 1rem;
+  border-radius: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 20000;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.8);
+}
+
+.ghost-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: rgba(255, 100, 200, 0.5) transparent transparent transparent;
+}
+
+.ghost-hotspot:hover .ghost-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Cleanup old styles if necessary */
+.spectral-overlay,
+.spectral-mode-active body {
+  /* Can be kept or removed if unused */
+  overflow: hidden;
+}
+
+/* ===========================================
+   DEBATE MODE STYLES
+   =========================================== */
+.debate-container {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  position: relative;
+}
+
+.debate-panel {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.debate-panel.lorenzo {
+  background: linear-gradient(135deg, rgba(30, 20, 10, 0.95), rgba(50, 40, 20, 0.95));
+  border-right: 1px solid var(--gold);
+}
+
+.debate-panel.edmund {
+  background: linear-gradient(135deg, rgba(20, 10, 10, 0.95), rgba(40, 20, 20, 0.95));
+  border-left: 1px solid #ff4444;
+}
+
+.debate-avatar {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.debate-message {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  max-width: 90%;
+  text-align: center;
+}
+
+.lorenzo .debate-message {
+  color: var(--gold);
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  background: rgba(201, 162, 39, 0.1);
+}
+
+.edmund .debate-message {
+  color: #ffaaaa;
+  border: 1px solid rgba(255, 100, 100, 0.3);
+  background: rgba(255, 100, 100, 0.1);
+}
+
+.vs-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #000;
+  color: #fff;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--gold);
+  z-index: 50;
+  box-shadow: 0 0 20px rgba(201, 162, 39, 0.5);
+}
